@@ -61,35 +61,84 @@ body.gated #gate{display:block}body.gated main{display:none}
 .access .who{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;word-break:break-all}
 .access .who b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;white-space:nowrap}
 .access .who span{flex:1}
-/* ---- Christmas theme: on automatically in December (body.xmas); footer button overrides per device ---- */
-body.xmas{--bg:#fff8ee;--bg2:#fdeaea;--card:#fff;--ink:#3b1f1f;--muted:#7d6457;--line:#f0d9c4;--accent:#c8102e;--accent2:#1e7b4a;--blue-soft:#e8f5ec;--pink-soft:#fde8e8;--gold:#d4a017;--ok:#1e6b42}
-@media (prefers-color-scheme:dark){body.xmas{--bg:#14231b;--bg2:#2a1418;--card:#1f2c24;--ink:#fbf3e6;--muted:#c3b39e;--line:#3c4a3f;--accent:#ff4d5e;--accent2:#4cc27f;--blue-soft:#1d3a2a;--pink-soft:#3a1e22;--gold:#f2c14e;--ok:#7fe0a6}}
-body.xmas h1{background-image:linear-gradient(90deg,var(--accent),var(--gold) 50%,var(--accent2))}
-body.xmas .chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
-body.xmas .chore{border-left:none;position:relative;padding-left:20px;box-shadow:0 2px 8px rgba(200,16,46,.08)}
-body.xmas .chore::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(135deg,var(--accent) 0 7px,#fff 7px 14px)}
-body.xmas .chore.is-ok::before{background:repeating-linear-gradient(135deg,var(--accent2) 0 7px,var(--gold) 7px 14px)}
-body.xmas .status.ok{background:color-mix(in srgb,var(--accent2) 18%,transparent)}
-body.xmas #celebrate{background:linear-gradient(135deg,#c8102e,#e0393e 40%,#1e7b4a);color:#fff;border:2px solid var(--gold)}
-body.xmas #gate{box-shadow:0 6px 24px rgba(200,16,46,.15)}
-.xmas-only{display:none}body.xmas .xmas-only{display:block}
-#countdown{font-weight:700;color:var(--accent2);margin:-12px 0 16px}
-/* String of lights across the top */
-#lights{position:fixed;top:0;left:0;right:0;height:22px;pointer-events:none;z-index:5;display:none;justify-content:space-around;overflow:hidden}
-body.xmas #lights{display:flex}
-#lights::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-bottom:2px solid #2c4a35;border-radius:0 0 50% 50%/0 0 100% 100%}
-#lights i{width:9px;height:13px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:twinkle 1.6s ease-in-out infinite alternate}
-#lights i:nth-child(4n+1){--c:#ff3b4e}#lights i:nth-child(4n+2){--c:#ffd23f;animation-delay:.4s}#lights i:nth-child(4n+3){--c:#3ddc84;animation-delay:.8s}#lights i:nth-child(4n){--c:#5ab8ff;animation-delay:1.2s}
+/* ---- Monthly themes: body[data-theme=jan…dec] + body.themed. On automatically for the current month;
+   the footer picker overrides per device. Each theme only sets colors; the shared rules below do the rest. ---- */
+body[data-theme=jan]{--bg:#f2f8ff;--bg2:#e2edfb;--card:#fff;--ink:#1e2f4a;--muted:#5f7290;--line:#d3e2f4;--accent:#2f6fc0;--accent2:#7fb8e6;--blue-soft:#eaf4fd;--pink-soft:#eef2fb;--gold:#a9c6e8;--ok:#1f5f99;--chip-ink:#0d2a4a;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#fff 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#dceaf8 7px 14px);--hero:linear-gradient(135deg,#1f4f96,#3f86cf 55%,#7fb8e6);--hero-ink:#fff}
+body[data-theme=feb]{--bg:#fff0f4;--bg2:#ffe1ea;--card:#fff;--ink:#4a1a2c;--muted:#8a5a6c;--line:#f7cfdc;--accent:#d81b55;--accent2:#ff8fb1;--blue-soft:#ffecf2;--pink-soft:#ffe0ea;--gold:#ffb3c8;--ok:#a8124a;--chip-ink:#5a0f2a;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#fff 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#fff 7px 14px);--hero:linear-gradient(135deg,#c2134b,#ff4f86 50%,#ff9bb8);--hero-ink:#fff}
+body[data-theme=mar]{--bg:#f1fbf2;--bg2:#fffbe3;--card:#fff;--ink:#173a22;--muted:#587a62;--line:#cfe9d4;--accent:#1f8a3b;--accent2:#f2b705;--blue-soft:#e8f7ec;--pink-soft:#fff7d6;--gold:#f2b705;--ok:#17692e;--chip-ink:#3a2a00;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#9fe0ae 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--gold) 0 7px,#fff3b0 7px 14px);--hero:linear-gradient(135deg,#17692e,#2e9c4c 55%,#d9a404);--hero-ink:#fff}
+body[data-theme=apr]{--bg:#fbf6ff;--bg2:#fff8e3;--card:#fff;--ink:#3d2d55;--muted:#7d6d93;--line:#e9dcf6;--accent:#8f5bd6;--accent2:#7fd1b9;--blue-soft:#ebfaf5;--pink-soft:#f6eefe;--gold:#ffd56b;--ok:#1f7a62;--chip-ink:#0e3a2e;--stripe:repeating-linear-gradient(135deg,#c8a8f5 0 6px,#ffd56b 6px 12px,#7fd1b9 12px 18px,#ffa8cc 18px 24px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#fff 7px 14px);--hero:linear-gradient(135deg,#c3a2f7,#ffb0d2 50%,#ffe08a);--hero-ink:#2e1f45}
+body[data-theme=may]{--bg:#f6fdef;--bg2:#fff0f3;--card:#fff;--ink:#2f3a1f;--muted:#6b785a;--line:#dcefc8;--accent:#e64f5f;--accent2:#7cc75a;--blue-soft:#eef9e6;--pink-soft:#ffeef0;--gold:#ffcf3f;--ok:#3f7f25;--chip-ink:#173a0a;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#ffd6dc 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#fff 7px 14px);--hero:linear-gradient(135deg,#ff8a8a,#ffbf75 50%,#a8dc78);--hero-ink:#2a2412}
+body[data-theme=jun]{--bg:#effbff;--bg2:#fff5d8;--card:#fff;--ink:#13384a;--muted:#557685;--line:#cdeaf5;--accent:#e06500;--accent2:#12b5cb;--blue-soft:#e3f7fb;--pink-soft:#fff1d6;--gold:#ffc93c;--ok:#0b7d8e;--chip-ink:#fff;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,var(--gold) 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#fff 7px 14px);--hero:linear-gradient(135deg,#0e9fb5,#3fcfc4 50%,#ffc93c);--hero-ink:#06303a}
+body[data-theme=jul]{--bg:#f5f8ff;--bg2:#fff1f2;--card:#fff;--ink:#14213d;--muted:#5a6584;--line:#d7def0;--accent:#c1121f;--accent2:#1d4fa8;--blue-soft:#e9effc;--pink-soft:#fde9ea;--gold:#9aa9d6;--ok:#1d4fa8;--chip-ink:#fff;--stripe:repeating-linear-gradient(180deg,var(--accent) 0 7px,#fff 7px 14px);--stripe-ok:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/8px 9px,var(--accent2);--hero:linear-gradient(135deg,#1d4fa8,#3a6fd8 45%,#c1121f);--hero-ink:#fff}
+body[data-theme=aug]{--bg:#fff8f0;--bg2:#f1f0ff;--card:#fff;--ink:#33224d;--muted:#776a8f;--line:#eadff5;--accent:#7444f5;--accent2:#ffb020;--blue-soft:#f4efff;--pink-soft:#fff4e0;--gold:#ffb020;--ok:#5b2fd6;--chip-ink:#3a2400;--stripe:repeating-linear-gradient(180deg,#ff5d8f 0 6px,#ffd23f 6px 12px,#3ec1d3 12px 18px,#7bd389 18px 24px,#a78bfa 24px 30px);--stripe-ok:repeating-linear-gradient(135deg,var(--gold) 0 7px,#fff 7px 14px);--hero:linear-gradient(135deg,#7444f5,#ff5d8f 50%,#ffb020);--hero-ink:#fff}
+body[data-theme=sep]{--bg:#fff8ef;--bg2:#fbefd6;--card:#fff;--ink:#3d2614;--muted:#80634a;--line:#f0dcc2;--accent:#c4531a;--accent2:#c9a227;--blue-soft:#fbf3dc;--pink-soft:#fde9d8;--gold:#e3a92b;--ok:#7a5a10;--chip-ink:#2e2200;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#f3c58a 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#fff3cf 7px 14px);--hero:linear-gradient(135deg,#a82e1c,#d0601e 45%,#e3a92b);--hero-ink:#fff}
+body[data-theme=oct]{--bg:#fff4e6;--bg2:#f0e6ff;--card:#fff;--ink:#2a1838;--muted:#6f5a80;--line:#f1d9bf;--accent:#e0600a;--accent2:#6a2fb0;--blue-soft:#f2eaff;--pink-soft:#ffeedd;--gold:#f6a623;--ok:#5a2399;--chip-ink:#fff;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#2a1838 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#c9adf0 7px 14px);--hero:linear-gradient(135deg,#2a1838,#6a2fb0 50%,#f26b0f);--hero-ink:#fff}
+body[data-theme=nov]{--bg:#fbf5ec;--bg2:#f6e7d0;--card:#fff;--ink:#3a2716;--muted:#7d6650;--line:#ead8bf;--accent:#a0402a;--accent2:#b8860b;--blue-soft:#f7eed8;--pink-soft:#f8e3dc;--gold:#d9a441;--ok:#6b5310;--chip-ink:#fff;--stripe:repeating-linear-gradient(0deg,rgba(160,64,42,.85) 0 4px,transparent 4px 9px),repeating-linear-gradient(90deg,#d9a441 0 3px,#fff 3px 6px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,#f3e3b5 7px 14px);--hero:linear-gradient(135deg,#7a3b1d,#a0402a 40%,#d9a441);--hero-ink:#fff}
+body[data-theme=dec]{--bg:#fff8ee;--bg2:#fdeaea;--card:#fff;--ink:#3b1f1f;--muted:#7d6457;--line:#f0d9c4;--accent:#c8102e;--accent2:#1e7b4a;--blue-soft:#e8f5ec;--pink-soft:#fde8e8;--gold:#d4a017;--ok:#1e6b42;--chip-ink:#fff;--stripe:repeating-linear-gradient(135deg,var(--accent) 0 7px,#fff 7px 14px);--stripe-ok:repeating-linear-gradient(135deg,var(--accent2) 0 7px,var(--gold) 7px 14px);--hero:linear-gradient(135deg,#c8102e,#e0393e 40%,#1e7b4a);--hero-ink:#fff}
+@media (prefers-color-scheme:dark){
+body[data-theme=jan]{--bg:#0f1a2c;--bg2:#1b2a44;--card:#18263b;--ink:#eef5ff;--muted:#9fb3cc;--line:#2c3f5a;--accent:#3f84d6;--accent2:#a8d4f7;--blue-soft:#1d3452;--pink-soft:#22304a;--gold:#c9dcf2;--ok:#9fd0ff}
+body[data-theme=feb]{--bg:#2a1220;--bg2:#3a1428;--card:#34182a;--ink:#ffeef4;--muted:#d6a8bb;--line:#55263d;--accent:#f0397a;--accent2:#ff8fb1;--blue-soft:#4a1d33;--pink-soft:#3d1a2c;--gold:#ffb3c8;--ok:#ffa3c0}
+body[data-theme=mar]{--bg:#0f2416;--bg2:#1f2610;--card:#17301f;--ink:#effaf0;--muted:#a7c9b0;--line:#2b4a34;--accent:#2a9a4b;--accent2:#ffd23f;--blue-soft:#1b3a25;--pink-soft:#33301a;--gold:#ffd23f;--ok:#8fe3a5}
+body[data-theme=apr]{--bg:#1e1830;--bg2:#26241a;--card:#262038;--ink:#f6efff;--muted:#bfb0d6;--line:#3d3355;--accent:#9a6ee8;--accent2:#7fd1b9;--blue-soft:#1d3a33;--pink-soft:#31264a;--gold:#ffd56b;--ok:#8fe8cf}
+body[data-theme=may]{--bg:#18240f;--bg2:#2a1a22;--card:#20301a;--ink:#f5fbe9;--muted:#b5c7a1;--line:#34492a;--accent:#ec5757;--accent2:#8fdc6a;--blue-soft:#22391a;--pink-soft:#3a2228;--gold:#ffd84f;--ok:#a5ec85}
+body[data-theme=jun]{--bg:#0b2230;--bg2:#2a2310;--card:#12303f;--ink:#eefbff;--muted:#9fc6d4;--line:#224a5a;--accent:#e8790f;--accent2:#36d1e6;--blue-soft:#123c4a;--pink-soft:#3a2f14;--gold:#ffd45c;--ok:#7fe7f5;--chip-ink:#06303a}
+body[data-theme=jul]{--bg:#0c1430;--bg2:#2a0f16;--card:#152044;--ink:#f2f5ff;--muted:#a8b3d6;--line:#27345e;--accent:#ff4a57;--accent2:#4f7fff;--blue-soft:#1a2a5a;--pink-soft:#3a1820;--gold:#c9d4ff;--ok:#9db8ff}
+body[data-theme=aug]{--bg:#1c1430;--bg2:#2a1f12;--card:#261c40;--ink:#f7f0ff;--muted:#bba9d9;--line:#3e2f5f;--accent:#8f66ff;--accent2:#ffc04d;--blue-soft:#2c2150;--pink-soft:#3a2c14;--gold:#ffc04d;--ok:#c4aaff}
+body[data-theme=sep]{--bg:#22160c;--bg2:#2b2210;--card:#2c1e12;--ink:#fff3e4;--muted:#cfb293;--line:#4a3320;--accent:#e06a22;--accent2:#e3be4a;--blue-soft:#3a2e14;--pink-soft:#3a2416;--gold:#f0c050;--ok:#f2d27a}
+body[data-theme=oct]{--bg:#120c1a;--bg2:#24120a;--card:#1f1529;--ink:#fff1e3;--muted:#c2a9d6;--line:#3a2650;--accent:#f06a0a;--accent2:#9a5be0;--blue-soft:#2c1d40;--pink-soft:#3a2010;--gold:#ffb03a;--ok:#c9a2ff}
+body[data-theme=nov]{--bg:#1f160e;--bg2:#2a1d10;--card:#2a1e14;--ink:#fbf0e1;--muted:#cdb497;--line:#46331f;--accent:#d0603f;--accent2:#e0b040;--blue-soft:#3a2d16;--pink-soft:#3a2218;--gold:#e8b85a;--ok:#f0cf7a;--chip-ink:#2a1e14}
+body[data-theme=dec]{--bg:#14231b;--bg2:#2a1418;--card:#1f2c24;--ink:#fbf3e6;--muted:#c3b39e;--line:#3c4a3f;--accent:#ff4d5e;--accent2:#4cc27f;--blue-soft:#1d3a2a;--pink-soft:#3a1e22;--gold:#f2c14e;--ok:#7fe0a6}
+}
+body.themed h1{background-image:linear-gradient(90deg,var(--accent),var(--gold) 50%,var(--accent2))}
+body.themed .chip.on{background:var(--accent2);border-color:var(--accent2);color:var(--chip-ink)}
+body.themed .chore{border-left:none;position:relative;padding-left:20px;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 10%,transparent)}
+body.themed .chore::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:16px 0 0 16px;background:var(--stripe)}
+body.themed .chore.is-ok::before{background:var(--stripe-ok)}
+body.themed .status.ok{background:color-mix(in srgb,var(--accent2) 18%,transparent)}
+body.themed #celebrate,body.themed .holiday{background:var(--hero);color:var(--hero-ink);border:2px solid var(--gold)}
+body.themed #gate{box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 15%,transparent)}
+.theme-only{display:none}body.themed .theme-only{display:block}
+#countdown{font-weight:700;color:var(--ok);margin:-12px 0 16px}
+/* Top garland: twinkling lights (Dec), bunting flags (Apr, Jul, Aug) or icicles (Jan) */
+#garland{position:fixed;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:5;display:none;justify-content:space-around;overflow:hidden}
+body.themed[data-garland] #garland{display:flex}
+body.themed[data-garland] main{padding-top:36px}
+#garland::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-bottom:2px solid var(--g0,#2c4a35);border-radius:0 0 50% 50%/0 0 100% 100%}
+[data-garland=lights] #garland i{width:9px;height:13px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:twinkle 1.6s ease-in-out infinite alternate}
+[data-garland=lights] #garland i:nth-child(4n+1){--c:#ff3b4e}[data-garland=lights] #garland i:nth-child(4n+2){--c:#ffd23f;animation-delay:.4s}[data-garland=lights] #garland i:nth-child(4n+3){--c:#3ddc84;animation-delay:.8s}[data-garland=lights] #garland i:nth-child(4n){--c:#5ab8ff;animation-delay:1.2s}
 @keyframes twinkle{from{opacity:1}to{opacity:.35;box-shadow:none}}
-body.xmas main{padding-top:34px}
-/* Snowfall: a fixed layer of a few flakes, transform-only animation so iPads stay smooth */
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;display:none}
-body.xmas #snow{display:block}
-#snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px rgba(120,150,180,.8);font-style:normal;will-change:transform;animation:snow linear infinite}
-@keyframes snow{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+[data-garland=bunting] #garland i{width:18px;height:20px;margin-top:4px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--c);transform-origin:50% 0;animation:flutter 2.4s ease-in-out infinite alternate}
+[data-garland=bunting] #garland i:nth-child(5n+1){--c:var(--g1)}[data-garland=bunting] #garland i:nth-child(5n+2){--c:var(--g2);animation-delay:-.5s}[data-garland=bunting] #garland i:nth-child(5n+3){--c:var(--g3);animation-delay:-1s}[data-garland=bunting] #garland i:nth-child(5n+4){--c:var(--g4);animation-delay:-1.5s}[data-garland=bunting] #garland i:nth-child(5n){--c:var(--g5);animation-delay:-2s}
+@keyframes flutter{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+[data-garland=icicles] #garland::before{top:0;height:5px;border:none;border-radius:0;background:linear-gradient(#fff,#d6ebff)}
+[data-garland=icicles] #garland i{width:8px;height:18px;margin-top:3px;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#fff,#a8d4f7);filter:drop-shadow(0 1px 1px rgba(40,90,150,.35))}
+[data-garland=icicles] #garland i:nth-child(3n+1){height:11px}[data-garland=icicles] #garland i:nth-child(3n+2){height:24px}
+body[data-theme=apr]{--g0:#b89be0;--g1:#c8a8f5;--g2:#ffd56b;--g3:#7fd1b9;--g4:#ffa8cc;--g5:#9fd0ff}
+body[data-theme=jul]{--g0:#5a6584;--g1:#c1121f;--g2:#fff;--g3:#1d4fa8;--g4:#c1121f;--g5:#fff}
+body[data-theme=jul] #garland i{filter:drop-shadow(0 1px 1px rgba(20,33,61,.35))}
+body[data-theme=aug]{--g0:#a78bfa;--g1:#ff5d8f;--g2:#ffd23f;--g3:#3ec1d3;--g4:#7bd389;--g5:#a78bfa}
+/* Falling (or rising) decorations: a fixed layer of a few pieces, transform-only animation so iPads stay smooth */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;display:none}
+body.themed #fx{display:block}
+#fx i{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px rgba(120,150,180,.8);font-style:normal;will-change:transform;animation:fall-fx linear infinite}
+#fx i.sway{animation-name:sway}
+#fx i.rise{top:auto;bottom:-60px;animation-name:rise}
+#fx i.bubble{width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(18,181,203,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.15) 40%,rgba(18,181,203,.15))}
+@keyframes fall-fx{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+@keyframes sway{25%{transform:translate3d(calc(var(--dx) * -1),27vh,0) rotate(-40deg)}50%{transform:translate3d(var(--dx),53vh,0) rotate(30deg)}75%{transform:translate3d(calc(var(--dx) * -1),79vh,0) rotate(-20deg)}to{transform:translate3d(0,106vh,0) rotate(10deg)}}
+@keyframes rise{to{transform:translate3d(var(--dx),-112vh,0)}}
+/* Fireworks for July: dotted rings that pop and fade behind the cards */
+#fx b{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:4px dotted var(--c);opacity:0;animation:burst 3.2s ease-out infinite}
+#fx b::after{content:"";position:absolute;inset:28px;border-radius:50%;border:3px dotted var(--c2)}
+@keyframes burst{0%{transform:scale(.1);opacity:0}8%{opacity:.7}65%{opacity:.5}100%{transform:scale(1.35);opacity:0}}
 main,#gate{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){#snow,#lights i{animation:none}#snow{display:none!important}}
+@media (prefers-reduced-motion:reduce){#fx,#garland i{animation:none}#fx{display:none!important}}
 .confetti.flake{background:none!important;width:auto;height:auto;font-size:18px;line-height:1}
+/* Birthday banner (shows on the day even with the theme turned off) */
+#bday{display:none;text-align:center;background:linear-gradient(135deg,#7444f5,#ff5d8f 50%,#ffb020);color:#fff;border-radius:24px;padding:24px 18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(116,68,245,.25)}
+body.bday #bday{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#bday .big{font-size:56px;line-height:1;margin-bottom:6px}#bday .msg{font-size:26px;font-weight:800}#bday .small{font-size:16px;margin-top:6px;opacity:.95}
+@media (prefers-reduced-motion:reduce){body.bday #bday{animation:none}}
 .holiday{display:none;text-align:center;background:linear-gradient(135deg,#fff1a8,#ffc2d9 50%,#b9dcff);color:#2a1f3d;border-radius:24px;padding:30px 18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(217,74,140,.15)}
 body.holiday-day .holiday{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 .holiday .big{font-size:64px;line-height:1;margin-bottom:8px}
@@ -97,19 +146,19 @@ body.holiday-day .holiday{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4
 .holiday .small{font-size:16px;margin-top:6px;opacity:.85}
 .holiday .peek{margin-top:16px;background:rgba(255,255,255,.7);border-color:transparent;color:#2a1f3d;font-size:13px}
 body.holiday-day:not(.peek) #list,body.holiday-day:not(.peek) #filters,body.holiday-day:not(.peek) #celebrate{display:none}
-body.xmas .holiday{background:linear-gradient(135deg,#c8102e,#e0393e 40%,#1e7b4a);color:#fff;border:2px solid var(--gold)}
 @media (prefers-reduced-motion:reduce){body.holiday-day .holiday{animation:none}}
 footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
-footer button{font-size:12px;padding:4px 8px}
+footer button,footer select{font-size:12px;padding:4px 8px}
+footer select{border-radius:999px}
 </style>
 </head>
 <body>
-<div id="snow" aria-hidden="true"></div><div id="lights" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div><div id="garland" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-live="polite"><div class="big" id="gateEmoji">🔐</div><h2 id="gateTitle">Sign in</h2><p id="gateText">Sign in with the family Google account to see the chores.</p><button class="primary" id="gateBtn">Sign in with Google</button><p id="gateErr" style="color:var(--late);margin-top:12px"></p></div>
 <main>
   <h1>Chore Tracker</h1>
   <p class="sub" id="summary"></p>
-  <p class="sub xmas-only" id="countdown"></p>
+  <p class="sub theme-only" id="countdown"></p>
   <div class="bar" id="filters"></div>
   <div class="bar">
     <button class="primary parent-only" id="addBtn">+ Add chore</button>
@@ -117,13 +166,14 @@ footer button{font-size:12px;padding:4px 8px}
     <button id="histBtn">History</button>
   </div>
   <div class="holiday" id="holiday" role="status"><div class="big" id="holEmoji">🎉</div><div class="msg" id="holMsg"></div><div class="small" id="holSmall"></div><button type="button" class="peek" id="holPeek">See the chore list anyway</button></div>
+  <div id="bday" role="status"><div class="big">🎂</div><div class="msg" id="bdayMsg"></div><div class="small">Today is all about you. Have the best day ever! 🎁</div></div>
   <div id="celebrate" role="status"><div class="big" id="celEmoji">🎉</div><div class="msg" id="celMsg"></div><div class="small" id="celSmall"></div></div>
   <div class="list" id="list"></div>
   <footer>
     <span id="syncNote">Saved in this browser.</span>
     <span id="whoami"></span>
     <button id="signOutBtn" hidden>Sign out</button>
-    <button id="themeBtn" title="Christmas theme on this device"></button>
+    <select id="themeSel" title="Monthly theme on this device" aria-label="Theme"></select>
     <button id="exportBtn">Export backup</button>
     <button id="importBtn" class="parent-only">Import backup</button>
     <input type="file" id="importFile" accept=".json" hidden>
@@ -257,45 +307,117 @@ function lastText(c){
 }
 
 
-// ---- Christmas theme ----
-// "auto" = on during December only, so it turns itself off after the season. The footer button
-// cycles auto → on → off and is remembered per device. To remove it for good, delete this block
-// and the "Christmas theme" CSS.
+// ---- Monthly themes ----
+// "auto" = this month's theme, so it changes by itself on the 1st. The footer picker can turn
+// themes off or pin one theme, and is remembered per device. Colors live in the CSS under
+// body[data-theme=…]; everything else for a theme is here.
 const THEME_KEY='chore-theme';
+const MONTH_KEYS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// Birthdays get a banner, confetti and a countdown in August. month is 0-based (7 = August).
+const BIRTHDAYS=[{name:'Madeline',month:7,day:26}];
 let themePref='auto';try{themePref=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}
-const isXmasSeason=()=>today().getMonth()===11;
-const xmasOn=()=>themePref==='on'||(themePref==='auto'&&isXmasSeason());
-const XMAS_CHEERS=[
-  ['🎄','Merry chore-mas, {n}!','Every chore is done. Santa is taking notes!'],
-  ['🎅','Ho ho ho, {n}!','All done today. You made the nice list!'],
-  ['⭐','Star of the tree, {n}!','Nothing left to do today. Amazing!'],
-  ['🦌','The reindeer are impressed!','{n} finished everything for today.'],
-  ['🍪','Cookies for {n}!','Today\'s list is all checked off.'],
-  ['☃️','Snow much fun, {n}!','All chores done. Go build a snowman!'],
-  ['🎁','What a gift, {n}!','Every chore is checked off today.']
-];
-function buildSnow(){
-  const el=document.getElementById('snow');if(el.childElementCount)return;
-  const flakes=['❄','❅','❆','•'],n=matchMedia('(max-width:600px)').matches?18:30;let h='';
+if(themePref==='on')themePref='dec'; // the old Christmas-only "On" setting
+// Countdown line under the title: N sleeps until a date, then a message on the day and after it.
+function sleepsUntil(target,{before,eve,day,after}){
+  const n=daysBetween(today(),target);
+  return n>1?before.replace('{n}',n):n===1?eve:n===0?day:after;
+}
+const holidayDate=(y,name)=>{const k=Object.keys(choreHolidays(y)).find(k=>choreHolidays(y)[k].name===name);return k?parse(k):null};
+const nthSunday=(y,m,n)=>{const d=new Date(y,m,1);d.setDate(1+(7-d.getDay())%7+(n-1)*7);return d};
+const THEMES={
+  jan:{name:'Winter Wonderland',emoji:'❄️',gate:'⛄',garland:'icicles',
+    fx:{glyphs:['❄','❅','❆','•'],motion:'fall'},
+    confetti:{colors:['#2f6fc0','#7fb8e6','#ffffff','#a9c6e8','#cfe6fb','#5a8fd8'],emoji:['❄️','⛄','✨','🧤','☃️']},
+    countdown:()=>today().getDate()===1?'🎆 Happy New Year!':'⛄ It\'s a winter wonderland out there!',
+    cheers:[['⛄','Snow way, {n}!','Every chore is done. Time for hot cocoa!'],['❄️','Cool as ice, {n}!','Nothing left to do today.'],['☃️','Winter champion!','{n} finished everything for today.'],['🧣','Cozy time, {n}!','All chores done. Go get snuggly!'],['🛷','Sledding into the weekend, {n}!','Today\'s list is all checked off.']]},
+  feb:{name:'Valentine\'s Day',emoji:'💖',gate:'💌',
+    fx:{glyphs:['💗','💕','💖','❤️','🤍'],motion:'sway',scale:.7},
+    confetti:{colors:['#d81b55','#ff4f86','#ff8fb1','#ffffff','#ffc2d4','#b0124a'],emoji:['💖','💌','💕','❤️','🌹']},
+    countdown:()=>sleepsUntil(new Date(today().getFullYear(),1,14),{before:'💌 {n} sleeps until Valentine\'s Day!',eve:'💘 Valentine\'s Day is tomorrow!',day:'💖 Happy Valentine\'s Day!',after:'💕 Spread the love!'}),
+    cheers:[['💖','You\'re the best, {n}!','Every chore is done. We love it!'],['💌','A love note for {n}!','Thanks for doing every chore today.'],['🥰','Sweetheart, {n}!','Nothing left to do today.'],['🍫','Chocolate-worthy, {n}!','Today\'s list is all checked off.'],['💘','Heart of gold!','{n} finished everything for today.']]},
+  mar:{name:'St. Patrick\'s Day',emoji:'☘️',gate:'🍀',
+    fx:{glyphs:['☘️','🍀','☘️','🪙'],motion:'sway'},
+    confetti:{colors:['#1f8a3b','#34a853','#f2b705','#ffffff','#9fe0ae','#ffd23f'],emoji:['🍀','☘️','🪙','🌈']},
+    countdown:()=>sleepsUntil(new Date(today().getFullYear(),2,17),{before:'🍀 {n} sleeps until St. Patrick\'s Day!',eve:'☘️ St. Patrick\'s Day is tomorrow! Wear green!',day:'🌈 Happy St. Patrick\'s Day!',after:'🌈 Lucky you!'}),
+    cheers:[['🍀','Lucky you, {n}!','Every chore is done today.'],['🌈','Pot of gold for {n}!','Nothing left to do today.'],['🪙','Worth its weight in gold!','{n} finished everything for today.'],['☘️','Top o\' the morning, {n}!','Today\'s list is all checked off.'],['🧚','The leprechauns are impressed!','{n} did every chore today.']]},
+  apr:{name:'Easter',emoji:'🐣',gate:'🐰',garland:'bunting',
+    fx:{glyphs:['🌸','🥚','🌷','🐣','🌸'],motion:'sway',scale:.8},
+    confetti:{colors:['#c8a8f5','#ffd56b','#7fd1b9','#ffa8cc','#9fd0ff','#ffffff'],emoji:['🥚','🐣','🐰','🌷']},
+    countdown:()=>{const e=holidayDate(today().getFullYear(),'Easter');return e&&e.getMonth()===3?sleepsUntil(e,{before:'🐣 {n} sleeps until Easter!',eve:'🐰 The Easter Bunny comes tonight!',day:'🐣 Happy Easter!',after:'🌷 Hoppy spring!'}):'🌷 Hoppy spring!'},
+    cheers:[['🐰','Some bunny did great!','{n} finished everything for today.'],['🐣','Egg-cellent work, {n}!','Every chore is done today.'],['🥚','You cracked it, {n}!','Nothing left to do today.'],['🌷','Hoppy day, {n}!','Today\'s list is all checked off.'],['🧺','Basket full of stars for {n}!','All chores done!']]},
+  may:{name:'Spring',emoji:'🌸',gate:'🌷',
+    fx:{glyphs:['🌸','🌼','🌷','🦋','🌺'],motion:'sway',scale:.8},
+    confetti:{colors:['#e64f5f','#ffcf3f','#7cc75a','#ff9ec7','#ffffff','#b48cf5'],emoji:['🌸','🌼','🦋','🌷']},
+    countdown:()=>sleepsUntil(nthSunday(today().getFullYear(),4,2),{before:'💐 {n} sleeps until Mother\'s Day!',eve:'💐 Mother\'s Day is tomorrow!',day:'💐 Happy Mother\'s Day!',after:'🌼 Spring is in full bloom!'}),
+    cheers:[['🌸','Blooming great, {n}!','Every chore is done today.'],['🌼','You\'re a flower power, {n}!','Nothing left to do today.'],['🦋','Fluttering finish!','{n} finished everything for today.'],['🌷','Fresh as spring, {n}!','Today\'s list is all checked off.'],['🐝','Busy bee, {n}!','All chores done. Go play outside!']]},
+  jun:{name:'Summer',emoji:'☀️',gate:'😎',
+    fx:{bubbles:true,motion:'rise'},
+    confetti:{colors:['#e06500','#ffc93c','#12b5cb','#4fd1c5','#ffffff','#ff7a59'],emoji:['☀️','🏖️','🍉','🐚','🕶️']},
+    countdown:()=>sleepsUntil(nthSunday(today().getFullYear(),5,3),{before:'👔 {n} sleeps until Father\'s Day!',eve:'👔 Father\'s Day is tomorrow!',day:'👔 Happy Father\'s Day!',after:'😎 Summer is here!'}),
+    cheers:[['😎','Too cool, {n}!','Every chore is done. Summer fun time!'],['☀️','Sunny side up, {n}!','Nothing left to do today.'],['🏖️','Beach day vibes!','{n} finished everything for today.'],['🍉','One in a melon, {n}!','Today\'s list is all checked off.'],['🍦','Ice cream time, {n}!','All chores done!']]},
+  jul:{name:'4th of July',emoji:'🇺🇸',gate:'🗽',garland:'bunting',
+    fx:{bursts:true,glyphs:['★','✦','★'],colors:['#c1121f','#1d4fa8','#ffffff'],motion:'fall',scale:.5},
+    confetti:{colors:['#c1121f','#ffffff','#1d4fa8','#ff4a57','#5b8cff','#e9effc'],emoji:['⭐','🇺🇸','🎆','✨']},
+    countdown:()=>sleepsUntil(new Date(today().getFullYear(),6,4),{before:'🎆 {n} sleeps until the 4th of July!',eve:'🎇 Fireworks tomorrow!',day:'🇺🇸 Happy 4th of July!',after:'🏖️ Red, white and summer fun!'}),
+    cheers:[['🎆','Fireworks for {n}!','Every chore is done today.'],['🇺🇸','Star-spangled, {n}!','Nothing left to do today.'],['⭐','All-star work!','{n} finished everything for today.'],['🎇','You light up the sky, {n}!','Today\'s list is all checked off.'],['🌭','Cookout-worthy, {n}!','All chores done!']]},
+  aug:{name:'Birthday Month',emoji:'🎈',gate:'🎂',garland:'bunting',
+    fx:{glyphs:['🎈','🎈','✨','🎈','🎉'],motion:'rise',scale:.75},
+    confetti:{colors:['#ff5d8f','#ffd23f','#3ec1d3','#7bd389','#a78bfa','#ff9f1c'],emoji:['🎈','🎂','🎁','🎉','🧁']},
+    countdown:()=>{const b=BIRTHDAYS[0];if(!b)return'🎈 It\'s party month!';return sleepsUntil(new Date(today().getFullYear(),b.month,b.day),{before:`🎂 {n} sleeps until ${b.name}'s birthday!`,eve:`🎁 Tomorrow is ${b.name}'s birthday!`,day:`🎉 Happy birthday, ${b.name}!`,after:'🎈 Still celebrating birthday month!'})},
+    cheers:[['🎂','Party time, {n}!','Every chore is done today.'],['🎈','You\'re on a roll, {n}!','Nothing left to do today.'],['🎁','Present-worthy work!','{n} finished everything for today.'],['🧁','Sweet job, {n}!','Today\'s list is all checked off.'],['🎉','Let\'s celebrate, {n}!','All chores done!']]},
+  sep:{name:'Fall',emoji:'🍂',gate:'🍁',
+    fx:{glyphs:['🍁','🍂','🍃','🍂','🍁'],motion:'sway'},
+    confetti:{colors:['#c4531a','#e3a92b','#a82e1c','#c9a227','#7a8f2b','#f3c58a'],emoji:['🍁','🍂','🍎','🌻']},
+    countdown:()=>'🍁 The leaves are falling!',
+    cheers:[['🍂','Fall-tastic, {n}!','Every chore is done today.'],['🍎','A+ work, {n}!','Nothing left to do today.'],['🍁','Leaf it to {n}!','Everything is done for today.'],['🌻','Sunny and done, {n}!','Today\'s list is all checked off.'],['🥧','Easy as apple pie!','{n} finished everything for today.']]},
+  oct:{name:'Halloween',emoji:'🎃',gate:'👻',
+    fx:{glyphs:['🦇','🍬','👻','🦇','🎃'],motion:'sway',scale:.7},
+    confetti:{colors:['#f26b0f','#6a2fb0','#2a1838','#f6a623','#7ac943','#ffffff'],emoji:['🎃','👻','🦇','🍬','🕷️']},
+    countdown:()=>sleepsUntil(new Date(today().getFullYear(),9,31),{before:'🎃 {n} sleeps until Halloween!',eve:'👻 Halloween is tomorrow! Boo!',day:'🎃 Happy Halloween!',after:'🍬 Spooky season!'}),
+    cheers:[['🎃','Spook-tacular, {n}!','Every chore is done today.'],['👻','Boo-yah, {n}!','Nothing left to do today.'],['🦇','Fang-tastic work!','{n} finished everything for today.'],['🍬','Treats for {n}!','Today\'s list is all checked off.'],['🧙','Pure magic, {n}!','All chores done!']]},
+  nov:{name:'Thanksgiving',emoji:'🦃',gate:'🦃',
+    fx:{glyphs:['🍂','🍁','🌽','🍂','🥧'],motion:'sway',scale:.6},
+    confetti:{colors:['#a0402a','#d9a441','#b8860b','#7a3b1d','#e8b85a','#f3e3b5'],emoji:['🦃','🥧','🌽','🍂']},
+    countdown:()=>{const t=holidayDate(today().getFullYear(),'Thanksgiving');return t?sleepsUntil(t,{before:'🦃 {n} sleeps until Thanksgiving!',eve:'🥧 Thanksgiving is tomorrow!',day:'🦃 Happy Thanksgiving!',after:'🍂 So much to be thankful for!'}):''},
+    cheers:[['🦃','Gobble gobble, {n}!','Every chore is done today.'],['🥧','Pie-rfect, {n}!','Nothing left to do today.'],['🙏','Thankful for {n}!','Everything is done for today.'],['🌽','A-maize-ing work!','{n} finished everything for today.'],['🍂','Harvest hero, {n}!','Today\'s list is all checked off.']]},
+  dec:{name:'Christmas',emoji:'🎄',gate:'🎅',garland:'lights',
+    fx:{glyphs:['❄','❅','❆','•'],motion:'fall'},
+    confetti:{colors:['#c8102e','#1e7b4a','#d4a017','#ffffff','#ff4d5e','#4cc27f'],emoji:['❄️','⭐','🎁','🍬','🔔']},
+    countdown:()=>sleepsUntil(new Date(today().getFullYear(),11,25),{before:'🎁 {n} sleeps until Christmas!',eve:'🎅 Christmas Eve! Santa comes tonight!',day:'🎄 Merry Christmas!',after:'❄️ Happy holidays!'}),
+    cheers:[['🎄','Merry chore-mas, {n}!','Every chore is done. Santa is taking notes!'],['🎅','Ho ho ho, {n}!','All done today. You made the nice list!'],['⭐','Star of the tree, {n}!','Nothing left to do today. Amazing!'],['🦌','The reindeer are impressed!','{n} finished everything for today.'],['🍪','Cookies for {n}!','Today\'s list is all checked off.'],['☃️','Snow much fun, {n}!','All chores done. Go build a snowman!'],['🎁','What a gift, {n}!','Every chore is checked off today.']]}
+};
+const themeKey=()=>themePref==='off'?null:THEMES[themePref]?themePref:MONTH_KEYS[today().getMonth()];
+const birthdayToday=()=>{const d=today();return BIRTHDAYS.find(b=>b.month===d.getMonth()&&b.day===d.getDate())||null};
+let fxFor='';
+function buildFx(key){
+  if(fxFor===key)return;fxFor=key;
+  const t=THEMES[key],fx=t.fx,small=matchMedia('(max-width:600px)').matches,el=document.getElementById('fx');
+  const n=Math.round((small?18:30)*(fx.scale||1));let h='';
   for(let i=0;i<n;i++){
-    const size=8+Math.random()*14,dur=9+Math.random()*10;
-    h+=`<i style="left:${Math.random()*100}vw;font-size:${size.toFixed(0)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${flakes[i%flakes.length]}</i>`;
+    const dur=(fx.motion==='fall'?9:12)+Math.random()*10,size=fx.bubbles?10+Math.random()*26:(fx.glyphs[0].length>1?14:8)+Math.random()*14;
+    const st=`left:${Math.random()*100}vw;font-size:${size.toFixed(0)}px;opacity:${(.55+Math.random()*.45).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;--s:${size.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s${fx.colors?';color:'+fx.colors[i%fx.colors.length]:''}`;
+    h+=`<i class="${fx.motion==='fall'?'':fx.motion}${fx.bubbles?' bubble':''}" style="${st}">${fx.bubbles?'':fx.glyphs[i%fx.glyphs.length]}</i>`;
   }
+  if(fx.bursts){const c=['#c1121f','#1d4fa8','#ffd23f','#c1121f','#5b8cff','#ff4a57'];for(let i=0;i<(small?4:7);i++)h+=`<b style="left:${(8+Math.random()*84).toFixed(0)}vw;top:${(10+Math.random()*70).toFixed(0)}vh;--c:${c[i%c.length]};--c2:${c[(i+1)%c.length]};animation-delay:-${(i*.47+Math.random()*.3).toFixed(2)}s;animation-duration:${(2.8+Math.random()).toFixed(1)}s"></b>`}
   el.innerHTML=h;
-  document.getElementById('lights').innerHTML='<i></i>'.repeat(matchMedia('(max-width:600px)').matches?14:24);
+  const g=t.garland;document.getElementById('garland').innerHTML=g?'<i></i>'.repeat(g==='icicles'?(small?22:44):g==='bunting'?(small?16:30):(small?14:24)):'';
 }
 function applyTheme(){
-  const on=xmasOn();
-  document.body.classList.toggle('xmas',on);
-  if(on)buildSnow();
-  document.getElementById('gateEmoji').textContent=on?'🎅':'🔐';
-  document.getElementById('themeBtn').textContent={auto:'🎄 Theme: Auto',on:'🎄 Theme: On',off:'🎄 Theme: Off'}[themePref]||'🎄 Theme: Auto';
-  const d=today(),xmas=new Date(d.getFullYear(),11,25),left=daysBetween(d,xmas);
-  document.getElementById('countdown').textContent=left>1?`🎁 ${left} sleeps until Christmas!`:left===1?'🎅 Christmas Eve! Santa comes tonight!':left===0?'🎄 Merry Christmas!':'❄️ Happy holidays!';
-  return on;
+  const key=themeKey(),t=key&&THEMES[key],b=document.body;
+  b.classList.toggle('themed',!!t);
+  if(t){b.dataset.theme=key;buildFx(key);if(t.garland)b.dataset.garland=t.garland;else delete b.dataset.garland}
+  else{delete b.dataset.theme;delete b.dataset.garland}
+  document.getElementById('gateEmoji').textContent=t?t.gate:'🔐';
+  document.getElementById('countdown').textContent=t?t.countdown():'';
+  const sel=document.getElementById('themeSel'),cur=THEMES[MONTH_KEYS[today().getMonth()]];
+  if(!sel.options.length)sel.innerHTML=`<option value="auto"></option><option value="off">🎨 Theme: Off</option>`+MONTH_KEYS.map((k,i)=>`<option value="${k}">${THEMES[k].emoji} ${MONTH_NAMES[i]}: ${esc(THEMES[k].name)}</option>`).join('');
+  sel.options[0].textContent=`🎨 Theme: Auto (${cur.name})`;
+  sel.value=themePref in THEMES||themePref==='off'?themePref:'auto';
+  return t||null;
 }
-document.getElementById('themeBtn').onclick=()=>{
-  themePref={auto:'on',on:'off',off:'auto'}[themePref]||'auto';
+document.getElementById('themeSel').onchange=e=>{
+  themePref=e.target.value;
   try{localStorage.setItem(THEME_KEY,themePref)}catch(e){}
   render();
 };
@@ -308,27 +430,34 @@ const CHEERS=[
   ['🚀','Mission complete!','Way to go, {n}. All chores done!'],
   ['🍦','Treat yourself, {n}!','Today\'s list is all checked off.']
 ];
-function cheerFor(){const d=today(),list=xmasOn()?XMAS_CHEERS:CHEERS;return list[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%list.length]}
+function cheerFor(){const d=today(),t=THEMES[themeKey()],list=t?t.cheers:CHEERS;return list[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%list.length]}
 function allDoneFor(who){
   const mine=S.chores.filter(c=>who==='All'||c.who===who);
   return mine.length>0&&mine.every(c=>status(c).cls==='ok');
 }
-function confetti(){
+function confetti(key=themeKey()){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const xm=xmasOn(),colors=xm?['#c8102e','#1e7b4a','#d4a017','#ffffff','#ff4d5e','#4cc27f']:['#ff5d8f','#ffd23f','#3ec1d3','#7bd389','#a78bfa','#ff9f1c'];
+  const t=THEMES[key],c=t?t.confetti:{colors:['#ff5d8f','#ffd23f','#3ec1d3','#7bd389','#a78bfa','#ff9f1c']},colors=c.colors;
   for(let i=0;i<90;i++){
     const e=document.createElement('div');e.className='confetti';
-    if(xm&&i%5===0){e.classList.add('flake');e.textContent=['❄️','⭐','🎁','🍬','🔔'][i%25/5|0]}
+    if(c.emoji&&i%5===0){e.classList.add('flake');e.textContent=c.emoji[(i/5|0)%c.emoji.length]}
     e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];
     e.style.animationDuration=(1.8+Math.random()*1.6)+'s';e.style.animationDelay=(Math.random()*.4)+'s';
     document.body.appendChild(e);setTimeout(()=>e.remove(),4000);
   }
 }
-let peekDay='',cheeredDay=''; // holiday: list shown anyway / confetti already thrown today
+let peekDay='',cheeredDay='',bdayCheered=''; // holiday: list shown anyway / confetti already thrown today
 document.getElementById('holPeek').onclick=()=>{peekDay=peekDay===iso(today())?'':iso(today());render()};
 function render(){
-  const xm=applyTheme();
-  const ttl=S.people.length===1?`${S.people[0]}'s Chores ${xm?'🎄':'✨'}`:(xm?'Chore Tracker 🎄':'Chore Tracker');document.querySelector('h1').textContent=ttl;document.title=ttl;
+  const th=applyTheme(),bd=birthdayToday(),mark=bd?'🎂':th?th.emoji:'';
+  const ttl=S.people.length===1?`${S.people[0]}'s Chores ${mark||'✨'}`:('Chore Tracker'+(mark?' '+mark:''));document.querySelector('h1').textContent=ttl;document.title=ttl;
+  // Birthday: banner all day, plus one burst of birthday confetti once the sign-in screen is gone
+  document.body.classList.toggle('bday',!!bd);
+  if(bd){
+    document.getElementById('bdayMsg').textContent=`Happy Birthday, ${bd.name}!`;
+    const k=iso(today());
+    if(bdayCheered!==k)setTimeout(()=>{if(bdayCheered!==k&&!document.body.classList.contains('gated')){bdayCheered=k;confetti('aug')}},800);
+  }
   document.body.classList.toggle('parent',canEdit);
   const f=document.getElementById('filters');
   f.innerHTML=['All',...S.people].map(p=>`<button class="chip ${p===filter?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');

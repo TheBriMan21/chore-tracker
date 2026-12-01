@@ -5,6 +5,7 @@ A simple household chore tracker in a single HTML file. No install, no server.
 - Each chore has who it is assigned to, how often it repeats, and when it was last done (and by whom).
 - Overdue and due chores sort to the top. Press **Done** to check one off.
 - Filter by person, edit chores and people, and see a history of check-offs.
+- **No chores on holidays:** New Year's Day, Easter, Memorial Day, the 4th of July, Labor Day, Halloween, Thanksgiving and Christmas show a holiday message instead of the list. Those days don't count toward overdue chores or against the weekly report. Dates are computed each year; the list is `choreHolidays()` in `index.html` and `report/weekly-report.mjs`.
 
 ## Sign-in and permissions
 

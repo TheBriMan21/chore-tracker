@@ -61,15 +61,46 @@ body.gated #gate{display:block}body.gated main{display:none}
 .access .who{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;word-break:break-all}
 .access .who b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;white-space:nowrap}
 .access .who span{flex:1}
+/* ---- Christmas theme: on automatically in December (body.xmas); footer button overrides per device ---- */
+body.xmas{--bg:#fff8ee;--bg2:#fdeaea;--card:#fff;--ink:#3b1f1f;--muted:#7d6457;--line:#f0d9c4;--accent:#c8102e;--accent2:#1e7b4a;--blue-soft:#e8f5ec;--pink-soft:#fde8e8;--gold:#d4a017;--ok:#1e6b42}
+@media (prefers-color-scheme:dark){body.xmas{--bg:#14231b;--bg2:#2a1418;--card:#1f2c24;--ink:#fbf3e6;--muted:#c3b39e;--line:#3c4a3f;--accent:#ff4d5e;--accent2:#4cc27f;--blue-soft:#1d3a2a;--pink-soft:#3a1e22;--gold:#f2c14e;--ok:#7fe0a6}}
+body.xmas h1{background-image:linear-gradient(90deg,var(--accent),var(--gold) 50%,var(--accent2))}
+body.xmas .chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+body.xmas .chore{border-left:none;position:relative;padding-left:20px;box-shadow:0 2px 8px rgba(200,16,46,.08)}
+body.xmas .chore::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(135deg,var(--accent) 0 7px,#fff 7px 14px)}
+body.xmas .chore.is-ok::before{background:repeating-linear-gradient(135deg,var(--accent2) 0 7px,var(--gold) 7px 14px)}
+body.xmas .status.ok{background:color-mix(in srgb,var(--accent2) 18%,transparent)}
+body.xmas #celebrate{background:linear-gradient(135deg,#c8102e,#e0393e 40%,#1e7b4a);color:#fff;border:2px solid var(--gold)}
+body.xmas #gate{box-shadow:0 6px 24px rgba(200,16,46,.15)}
+.xmas-only{display:none}body.xmas .xmas-only{display:block}
+#countdown{font-weight:700;color:var(--accent2);margin:-12px 0 16px}
+/* String of lights across the top */
+#lights{position:fixed;top:0;left:0;right:0;height:22px;pointer-events:none;z-index:5;display:none;justify-content:space-around;overflow:hidden}
+body.xmas #lights{display:flex}
+#lights::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-bottom:2px solid #2c4a35;border-radius:0 0 50% 50%/0 0 100% 100%}
+#lights i{width:9px;height:13px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:twinkle 1.6s ease-in-out infinite alternate}
+#lights i:nth-child(4n+1){--c:#ff3b4e}#lights i:nth-child(4n+2){--c:#ffd23f;animation-delay:.4s}#lights i:nth-child(4n+3){--c:#3ddc84;animation-delay:.8s}#lights i:nth-child(4n){--c:#5ab8ff;animation-delay:1.2s}
+@keyframes twinkle{from{opacity:1}to{opacity:.35;box-shadow:none}}
+body.xmas main{padding-top:34px}
+/* Snowfall: a fixed layer of a few flakes, transform-only animation so iPads stay smooth */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;display:none}
+body.xmas #snow{display:block}
+#snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px rgba(120,150,180,.8);font-style:normal;will-change:transform;animation:snow linear infinite}
+@keyframes snow{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+main,#gate{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){#snow,#lights i{animation:none}#snow{display:none!important}}
+.confetti.flake{background:none!important;width:auto;height:auto;font-size:18px;line-height:1}
 footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
 footer button{font-size:12px;padding:4px 8px}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-live="polite"><div class="big">🔐</div><h2 id="gateTitle">Sign in</h2><p id="gateText">Sign in with the family Google account to see the chores.</p><button class="primary" id="gateBtn">Sign in with Google</button><p id="gateErr" style="color:var(--late);margin-top:12px"></p></div>
+<div id="snow" aria-hidden="true"></div><div id="lights" aria-hidden="true"></div>
+<div id="gate" role="dialog" aria-live="polite"><div class="big" id="gateEmoji">🔐</div><h2 id="gateTitle">Sign in</h2><p id="gateText">Sign in with the family Google account to see the chores.</p><button class="primary" id="gateBtn">Sign in with Google</button><p id="gateErr" style="color:var(--late);margin-top:12px"></p></div>
 <main>
   <h1>Chore Tracker</h1>
   <p class="sub" id="summary"></p>
+  <p class="sub xmas-only" id="countdown"></p>
   <div class="bar" id="filters"></div>
   <div class="bar">
     <button class="primary parent-only" id="addBtn">+ Add chore</button>
@@ -82,6 +113,7 @@ footer button{font-size:12px;padding:4px 8px}
     <span id="syncNote">Saved in this browser.</span>
     <span id="whoami"></span>
     <button id="signOutBtn" hidden>Sign out</button>
+    <button id="themeBtn" title="Christmas theme on this device"></button>
     <button id="exportBtn">Export backup</button>
     <button id="importBtn" class="parent-only">Import backup</button>
     <input type="file" id="importFile" accept=".json" hidden>
@@ -184,6 +216,50 @@ function lastText(c){
   return `Last done ${when}${lastBy?' by '+esc(lastBy):''}`;
 }
 
+
+// ---- Christmas theme ----
+// "auto" = on during December only, so it turns itself off after the season. The footer button
+// cycles auto → on → off and is remembered per device. To remove it for good, delete this block
+// and the "Christmas theme" CSS.
+const THEME_KEY='chore-theme';
+let themePref='auto';try{themePref=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}
+const isXmasSeason=()=>today().getMonth()===11;
+const xmasOn=()=>themePref==='on'||(themePref==='auto'&&isXmasSeason());
+const XMAS_CHEERS=[
+  ['🎄','Merry chore-mas, {n}!','Every chore is done. Santa is taking notes!'],
+  ['🎅','Ho ho ho, {n}!','All done today. You made the nice list!'],
+  ['⭐','Star of the tree, {n}!','Nothing left to do today. Amazing!'],
+  ['🦌','The reindeer are impressed!','{n} finished everything for today.'],
+  ['🍪','Cookies for {n}!','Today\'s list is all checked off.'],
+  ['☃️','Snow much fun, {n}!','All chores done. Go build a snowman!'],
+  ['🎁','What a gift, {n}!','Every chore is checked off today.']
+];
+function buildSnow(){
+  const el=document.getElementById('snow');if(el.childElementCount)return;
+  const flakes=['❄','❅','❆','•'],n=matchMedia('(max-width:600px)').matches?18:30;let h='';
+  for(let i=0;i<n;i++){
+    const size=8+Math.random()*14,dur=9+Math.random()*10;
+    h+=`<i style="left:${Math.random()*100}vw;font-size:${size.toFixed(0)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${flakes[i%flakes.length]}</i>`;
+  }
+  el.innerHTML=h;
+  document.getElementById('lights').innerHTML='<i></i>'.repeat(matchMedia('(max-width:600px)').matches?14:24);
+}
+function applyTheme(){
+  const on=xmasOn();
+  document.body.classList.toggle('xmas',on);
+  if(on)buildSnow();
+  document.getElementById('gateEmoji').textContent=on?'🎅':'🔐';
+  document.getElementById('themeBtn').textContent={auto:'🎄 Theme: Auto',on:'🎄 Theme: On',off:'🎄 Theme: Off'}[themePref]||'🎄 Theme: Auto';
+  const d=today(),xmas=new Date(d.getFullYear(),11,25),left=daysBetween(d,xmas);
+  document.getElementById('countdown').textContent=left>1?`🎁 ${left} sleeps until Christmas!`:left===1?'🎅 Christmas Eve! Santa comes tonight!':left===0?'🎄 Merry Christmas!':'❄️ Happy holidays!';
+  return on;
+}
+document.getElementById('themeBtn').onclick=()=>{
+  themePref={auto:'on',on:'off',off:'auto'}[themePref]||'auto';
+  try{localStorage.setItem(THEME_KEY,themePref)}catch(e){}
+  render();
+};
+
 const CHEERS=[
   ['🎉','All done today, {n}!','You crushed it. Go have some fun!'],
   ['🌟','Superstar, {n}!','Every chore is checked off. Amazing!'],
@@ -192,23 +268,25 @@ const CHEERS=[
   ['🚀','Mission complete!','Way to go, {n}. All chores done!'],
   ['🍦','Treat yourself, {n}!','Today\'s list is all checked off.']
 ];
-function cheerFor(){const d=today();return CHEERS[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%CHEERS.length]}
+function cheerFor(){const d=today(),list=xmasOn()?XMAS_CHEERS:CHEERS;return list[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%list.length]}
 function allDoneFor(who){
   const mine=S.chores.filter(c=>who==='All'||c.who===who);
   return mine.length>0&&mine.every(c=>status(c).cls==='ok');
 }
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const colors=['#ff5d8f','#ffd23f','#3ec1d3','#7bd389','#a78bfa','#ff9f1c'];
+  const xm=xmasOn(),colors=xm?['#c8102e','#1e7b4a','#d4a017','#ffffff','#ff4d5e','#4cc27f']:['#ff5d8f','#ffd23f','#3ec1d3','#7bd389','#a78bfa','#ff9f1c'];
   for(let i=0;i<90;i++){
     const e=document.createElement('div');e.className='confetti';
+    if(xm&&i%5===0){e.classList.add('flake');e.textContent=['❄️','⭐','🎁','🍬','🔔'][i%25/5|0]}
     e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];
     e.style.animationDuration=(1.8+Math.random()*1.6)+'s';e.style.animationDelay=(Math.random()*.4)+'s';
     document.body.appendChild(e);setTimeout(()=>e.remove(),4000);
   }
 }
 function render(){
-  const ttl=S.people.length===1?`${S.people[0]}'s Chores ✨`:'Chore Tracker';document.querySelector('h1').textContent=ttl;document.title=ttl;
+  const xm=applyTheme();
+  const ttl=S.people.length===1?`${S.people[0]}'s Chores ${xm?'🎄':'✨'}`:(xm?'Chore Tracker 🎄':'Chore Tracker');document.querySelector('h1').textContent=ttl;document.title=ttl;
   document.body.classList.toggle('parent',canEdit);
   const f=document.getElementById('filters');
   f.innerHTML=['All',...S.people].map(p=>`<button class="chip ${p===filter?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
